@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo %}
+
+{% block titulo %}Criar conta · Daggerheart{% endblock %}
+
+{% block conteudo %}
+<section class="cartao-form">
+    <h1 class="h2">Criar conta</h1>
+    <p class="texto-discreto">Só precisamos de uma identificação para guardar suas fichas.</p>
+
+    <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        {{ campo(form.nome, autocomplete="name", autofocus=true) }}
+        {{ campo(form.email, autocomplete="email") }}
+        {{ campo(form.senha, autocomplete="new-password", ajuda="Mínimo de 6 caracteres.") }}
+        {{ campo(form.confirmar_senha, autocomplete="new-password") }}
+        {{ form.enviar(class="btn btn-dark w-100") }}
+    </form>
+
+    <p class="mt-3 mb-0 text-center">
+        Já tem conta? <a href="{{ url_for('auth.login') }}">Entrar</a>
+    </p>
+</section>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<section class="hero">
+    <h1>Boas-vindas a Daggerheart!</h1>
+
+    <p>
+        Daggerheart é um RPG colaborativo de fantasia, magia e heroísmo.
+        Durante a sua jornada, você poderá cochichar com nobres para investigar
+        e dar fim a uma trama mortal, lançar-se em uma antiga masmorra para
+        impedir uma criatura apocalíptica de se libertar, cruzar um vasto
+        oceano para enfrentar um terrível monstro marítimo ou impedir que uma
+        relíquia preciosa caia nas mãos de um perigoso inimigo.
+    </p>
+
+    <p>
+        Seja qual for a aventura que você viverá com seus amigos, Daggerheart
+        tem todas as ferramentas para que ela seja épica e emocionante.
+    </p>
+</section>
+
+<section class="content-section chamada-ficha">
+    <div>
+        <h2>Monte sua ficha de personagem</h2>
+        <p class="mb-2">
+            Escolha classe, subclasse, ancestralidade e comunidade, distribua seus atributos,
+            marque Pontos de Vida, Fadiga e Esperança durante a sessão e role os Dados de Dualidade
+            direto na ficha. Tudo fica salvo na sua conta.
+        </p>
+        <p class="texto-discreto mb-0">
+            {{ estatisticas.jogadores }} aventureiro{{ 's' if estatisticas.jogadores != 1 }} cadastrado{{ 's' if estatisticas.jogadores != 1 }}
+            · {{ estatisticas.fichas }} ficha{{ 's' if estatisticas.fichas != 1 }} criada{{ 's' if estatisticas.fichas != 1 }}
+        </p>
+    </div>
+    <div class="chamada-acoes">
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('fichas.nova') }}" class="btn btn-dark">Nova ficha</a>
+        <a href="{{ url_for('fichas.lista') }}" class="btn btn-outline-dark">Minhas fichas</a>
+        {% else %}
+        <a href="{{ url_for('auth.cadastro') }}" class="btn btn-dark">Criar conta</a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-dark">Já tenho conta</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="content-section">
+    <h2>A Regra de Ouro</h2>
+
+    <p>
+        A regra mais importante de Daggerheart é que todos à mesa devem
+        trabalhar juntos para criar uma história divertida, emocionante
+        e memorável.
+    </p>
+</section>
+
+<section class="content-section">
+    <h2>Decisões são mais importantes que regras</h2>
+
+    <p>
+        As regras existem para ajudar a contar a história, mas não devem
+        impedir que os jogadores tenham liberdade para tomar decisões
+        criativas e conduzir a aventura de maneiras inesperadas.
+    </p>
+</section>
+
+<div class="vw-100 position-relative start-50 translate-middle-x my-4">
+    <img src="{{ url_for('static', filename='img/menu.png') }}" class="w-100 d-block" alt="Ilustração de Daggerheart">
+</div>
+{% endblock %}

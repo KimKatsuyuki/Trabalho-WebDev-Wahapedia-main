@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block titulo %}Ancestralidades · Daggerheart{% endblock %}
+
+{% block conteudo %}
+<section class="hero">
+    <h1>Ancestralidades</h1>
+
+    <p>
+        Ancestralidades representam a ascendência de seu personagem e também afetam sua aparência.
+        A próxima seção descreve as ancestralidades de Daggerheart e aspectos físicos compartilhados
+        pelos membros de cada uma.
+    </p>
+
+    <p>
+        Isso posto, você sempre pode decidir que seu personagem tem características físicas fora
+        de um “padrão” ou “norma” da sua ancestralidade.
+        Procure inspiração nas ilustrações e explore a diversidade das ancestralidades
+        ao criar seu personagem.
+    </p>
+</section>
+
+<nav class="indice-rapido" aria-label="Ir para ancestralidade">
+    {% for a in ancestralidades %}
+    <a href="#{{ a.slug }}">{{ a.nome }}</a>
+    {% endfor %}
+</nav>
+
+{% for a in ancestralidades %}
+<section class="ancestralidade" id="{{ a.slug }}">
+    <h2>{{ a.nome }}</h2>
+
+    <h3>Habilidades de Ancestralidade</h3>
+
+    {% for hab in a.habilidades %}
+    <article>
+        <h4>{{ hab.nome }}</h4>
+        {{ hab.html | safe }}
+    </article>
+    {% endfor %}
+</section>
+{% endfor %}
+
+<div class="vw-100 position-relative start-50 translate-middle-x my-4">
+    <img src="{{ url_for('static', filename='img/ancestralidades.png') }}" class="w-100 d-block" alt="Ancestralidades">
+</div>
+{% endblock %}

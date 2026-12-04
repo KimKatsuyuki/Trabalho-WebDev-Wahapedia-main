@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "aristocratica",
+    "nome": "Comunidade Aristocrática",
+    "habilidade_nome": "Privilégio",
+    "habilidade_html": "<p> <strong>Privilégio:</strong> você tem vantagem em testes para se relacionar com nobres, negociar preços ou se aproveitar de sua reputação para conseguir o que quer. </p>"
+  },
+  {
+    "slug": "disciplinada",
+    "nome": "Comunidade Disciplinada",
+    "habilidade_nome": "Princípios",
+    "habilidade_html": "<p> <strong>Princípios:</strong> anote três ditados ou valores com os quais você cresceu. Uma vez por descanso, ao descrever como você incorpora um destes princípios no seu movimento atual, você pode jogar 1d20 como seu Dado de Esperança. </p>"
+  },
+  {
+    "slug": "erudita",
+    "nome": "Comunidade Erudita",
+    "habilidade_nome": "Culto",
+    "habilidade_html": "<p> <strong>Culto:</strong> você tem vantagem em testes que envolvem cultura, história ou política de um lugar ou pessoa importante. </p>"
+  },
+  {
+    "slug": "fora-da-lei",
+    "nome": "Comunidade Fora da Lei",
+    "habilidade_nome": "Malandro",
+    "habilidade_html": "<p> <strong>Malandro:</strong> você tem vantagem em testes para negociar com criminosos, perceber mentiras ou encontrar um lugar seguro para se esconder. </p>"
+  },
+  {
+    "slug": "maritima",
+    "nome": "Comunidade Marítima",
+    "habilidade_nome": "Conhecer a Maré",
+    "habilidade_html": "<p> <strong>Conhecer a Maré:</strong> você pode sentir o fluxo da vida. Ao rolar com Medo, coloque 1 marcador na sua carta de comunidade. Você pode acumular um número de marcadores igual ao seu nível. </p> <p> Antes de fazer um teste, gaste um número qualquer desses marcadores para receber um bônus de +1 a cada marcador gasto. No fim de cada sessão, marcadores não utilizados são perdidos. </p>"
+  },
+  {
+    "slug": "montanhosa",
+    "nome": "Comunidade Montanhosa",
+    "habilidade_nome": "Firme",
+    "habilidade_html": "<p> <strong>Firme:</strong> você tem vantagem em testes para cruzar abismos e saliências, orientar-se em ambientes inóspitos e usar seus conhecimentos de sobrevivência. </p>"
+  },
+  {
+    "slug": "nomade",
+    "nome": "Comunidade Nômade",
+    "habilidade_nome": "Mochila de Nômade",
+    "habilidade_html": "<p> <strong>Mochila de Nômade:</strong> adicione uma mochila de nômade ao seu inventário. Uma vez por sessão, você pode gastar 1 Ponto de Esperança para tirar um item mundano e útil para a situação de dentro dela. Colabore com o mestre ao definir este item. </p>"
+  },
+  {
+    "slug": "silvestre",
+    "nome": "Comunidade Silvestre",
+    "habilidade_nome": "Pés Leves",
+    "habilidade_html": "<p> <strong>Pés Leves:</strong> seu movimento é naturalmente silencioso. Você tem vantagem em testes para se mover sem ser ouvido. </p>"
+  },
+  {
+    "slug": "subterranea",
+    "nome": "Comunidade Subterrânea",
+    "habilidade_nome": "Habituado à Penumbra",
+    "habilidade_html": "<p> <strong>Habituado à Penumbra:</strong> você tem vantagem em testes para se esconder, investigar ou perceber detalhes em áreas de penumbra ou sombra forte. </p>"
+  }
+]

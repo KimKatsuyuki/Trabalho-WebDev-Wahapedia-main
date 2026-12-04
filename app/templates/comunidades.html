@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block titulo %}Comunidades · Daggerheart{% endblock %}
+
+{% block conteudo %}
+<section class="hero">
+    <h1>Comunidades</h1>
+
+    <p>
+        Comunidades representam a cultura ou ambiente em que seu personagem cresceu.
+        Embora um personagem possa ter pertencido a várias comunidades durante a infância,
+        esta escolha representa a comunidade que mais influenciou sua personalidade
+        e talentos atuais.
+    </p>
+
+    <p>
+        Cada comunidade concede ao personagem uma habilidade de comunidade
+        que pode ser usada no jogo.
+    </p>
+</section>
+
+<nav class="indice-rapido" aria-label="Ir para comunidade">
+    {% for c in comunidades %}
+    <a href="#{{ c.slug }}">{{ c.nome.replace('Comunidade ', '') }}</a>
+    {% endfor %}
+</nav>
+
+{% for c in comunidades %}
+<section class="comunidade" id="{{ c.slug }}">
+    <article>
+        <h2>{{ c.nome }}</h2>
+
+        <h3>Habilidade de Comunidade</h3>
+
+        {{ c.habilidade_html | safe }}
+    </article>
+</section>
+{% endfor %}
+
+<div class="vw-100 position-relative start-50 translate-middle-x my-4">
+    <img src="{{ url_for('static', filename='img/comunidades.png') }}" class="w-100 d-block" alt="Comunidades">
+</div>
+{% endblock %}

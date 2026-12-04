@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo %}
+
+{% block titulo %}Nova ficha · Daggerheart{% endblock %}
+
+{% block conteudo %}
+<div class="cabecalho-pagina">
+    <div>
+        <h1>Nova ficha</h1>
+        <p class="texto-discreto mb-0">Comece pela identificação do personagem. O resto você completa na ficha.</p>
+    </div>
+    <a href="{{ url_for('fichas.lista') }}" class="btn btn-outline-dark">Voltar</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <form method="post" class="content-section mb-0" id="form-nova-ficha" novalidate>
+            {{ form.hidden_tag() }}
+            <h2 class="h4">Identificação</h2>
+
+            <div class="row">
+                {{ campo(form.nome, classe_wrapper="col-sm-8 mb-3", autofocus=true, placeholder="Ex.: Lyra Ventoleste") }}
+                {{ campo(form.pronomes, classe_wrapper="col-sm-4 mb-3", placeholder="ela/dela") }}
+            </div>
+            <div class="row">
+                {{ campo(form.classe_id, classe_wrapper="col-sm-6 mb-3", data_classe=true) }}
+                {{ campo(form.subclasse_id, classe_wrapper="col-sm-6 mb-3", data_subclasse=true) }}
+            </div>
+            <div class="row">
+                {{ campo(form.ancestralidade_id, classe_wrapper="col-sm-6 mb-3", data_ancestralidade=true) }}
+                {{ campo(form.comunidade_id, classe_wrapper="col-sm-6 mb-3", data_comunidade=true) }}
+            </div>
+            {{ campo(form.nivel, classe_wrapper="mb-4 campo-nivel", min=1, max=10) }}
+
+            {{ form.enviar(class="btn btn-dark") }}
+        </form>
+    </div>
+
+    <aside class="col-lg-5">
+        <div class="painel-livro" data-painel-livro>
+            <h2 class="h4" data-info="classe-nome">Classe</h2>
+            <dl class="info-compacta">
+                <dt>Domínios</dt><dd data-info="dominios">—</dd>
+                <dt>Evasão inicial</dt><dd data-info="evasao">—</dd>
+                <dt>PV iniciais</dt><dd data-info="pv">—</dd>
+                <dt>Atributo de conjuração</dt><dd data-info="conjuracao">—</dd>
+            </dl>
+            <h3 class="h6">Habilidade de Esperança</h3>
+            <div data-info="esperanca" class="mb-3"></div>
+
+            <h3 class="h6" data-info="ancestralidade-nome">Ancestralidade</h3>
+            <div data-info="ancestralidade" class="mb-3"></div>
+
+            <h3 class="h6" data-info="comunidade-nome">Comunidade</h3>
+            <div data-info="comunidade"></div>
+        </div>
+    </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script id="dados-livro" type="application/json">{{ dados | tojson }}</script>
+<script src="{{ url_for('static', filename='js/ficha.js') }}"></script>
+{% endblock %}

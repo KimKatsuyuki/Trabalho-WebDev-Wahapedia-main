@@ -1,0 +1,191 @@
+[
+  {
+    "slug": "bardo",
+    "nome": "Bardo",
+    "resumo": "Um artista capaz de inspirar seus aliados e manipular as situações ao seu redor.",
+    "dominios": "Códice e Graça",
+    "evasao": 10,
+    "pontos_vida": 5,
+    "itens": "Um livro de romance ou uma carta que nunca foi aberta",
+    "habilidade_esperanca": "<strong>Fazer uma Cena:</strong> gaste 3 Pontos de Esperança para distrair temporariamente um alvo Próximo, aplicando uma penalidade de –2 à Dificuldade dele.",
+    "imagem": "img/bardo.png",
+    "subclasses": [
+      {
+        "nome": "Beletrista",
+        "atributo_conjuracao": "Presença"
+      },
+      {
+        "nome": "Trovador",
+        "atributo_conjuracao": "Presença"
+      }
+    ]
+  },
+  {
+    "slug": "cacador",
+    "nome": "Caçador",
+    "resumo": "Um especialista em rastrear, perseguir e enfrentar seus inimigos.",
+    "dominios": "Falange e Sabedoria",
+    "evasao": 12,
+    "pontos_vida": 6,
+    "itens": "Um troféu do seu primeiro abate ou uma bússola quebrada",
+    "habilidade_esperanca": "<strong>Segurem Eles:</strong> quando acerta um ataque com uma arma, você pode gastar 3 Pontos de Esperança para usar o mesmo teste contra dois adversários adicionais no alcance do ataque.",
+    "imagem": "img/cacador.png",
+    "subclasses": [
+      {
+        "nome": "Rastreador",
+        "atributo_conjuracao": "Agilidade"
+      },
+      {
+        "nome": "Treinador",
+        "atributo_conjuracao": null
+      }
+    ]
+  },
+  {
+    "slug": "druida",
+    "nome": "Druida",
+    "resumo": "Um personagem ligado à natureza e capaz de assumir diferentes formas.",
+    "dominios": "Arcano e Sabedoria",
+    "evasao": 10,
+    "pontos_vida": 6,
+    "itens": "Uma pequena bolsa com ossos e pedras ou um estranho pingente encontrado na terra",
+    "habilidade_esperanca": "<strong>Evolução:</strong> gaste 3 Pontos de Esperança para usar Forma de Fera sem marcar Fadiga. Ao fazer isso, aumente um atributo em +1 até sair da Forma de Fera.",
+    "imagem": "img/druida.png",
+    "subclasses": [
+      {
+        "nome": "Protetor dos Elementos",
+        "atributo_conjuracao": "Instinto"
+      },
+      {
+        "nome": "Protetor da Renovação",
+        "atributo_conjuracao": "Instinto"
+      }
+    ]
+  },
+  {
+    "slug": "feiticeiro",
+    "nome": "Feiticeiro",
+    "resumo": "Um personagem que canaliza poderes mágicos através de sua própria essência.",
+    "dominios": "Arcano e Meia-noite",
+    "evasao": 10,
+    "pontos_vida": 6,
+    "itens": "Um orbe sussurrante ou uma herança de família",
+    "habilidade_esperanca": "<strong>Magia Volátil:</strong> gaste 3 Pontos de Esperança para rolar novamente uma quantidade qualquer de dados de dano em um ataque que causa dano mágico.",
+    "imagem": "img/feiticeiro.png",
+    "subclasses": [
+      {
+        "nome": "Elementalista",
+        "atributo_conjuracao": "Instinto"
+      },
+      {
+        "nome": "Primordialista",
+        "atributo_conjuracao": "Instinto"
+      }
+    ]
+  },
+  {
+    "slug": "guardiao",
+    "nome": "Guardião",
+    "resumo": "Um combatente resistente, preparado para proteger seus aliados e suportar perigos.",
+    "dominios": "Valor e Lâmina",
+    "evasao": 9,
+    "pontos_vida": 7,
+    "itens": "Um totem de seu mentor ou uma chave secreta",
+    "habilidade_esperanca": "<strong>Linha de Frente:</strong> gaste 3 Pontos de Esperança para recuperar 2 Pontos de Armadura.",
+    "imagem": "img/guardiao.png",
+    "subclasses": [
+      {
+        "nome": "Baluarte",
+        "atributo_conjuracao": null
+      },
+      {
+        "nome": "Vingador",
+        "atributo_conjuracao": null
+      }
+    ]
+  },
+  {
+    "slug": "guerreiro",
+    "nome": "Guerreiro",
+    "resumo": "Um especialista em combate que enfrenta seus adversários com habilidade e força.",
+    "dominios": "Falange e Lâmina",
+    "evasao": 11,
+    "pontos_vida": 6,
+    "itens": "O desenho de alguém que ama ou uma pedra de amolar",
+    "habilidade_esperanca": "<strong>Sem Piedade:</strong> gaste 3 Pontos de Esperança para receber um bônus de +1 em testes de ataque até seu próximo descanso.",
+    "imagem": "img/guerreiro.png",
+    "subclasses": [
+      {
+        "nome": "Escolhido da Bravura",
+        "atributo_conjuracao": null
+      },
+      {
+        "nome": "Escolhido da Matança",
+        "atributo_conjuracao": null
+      }
+    ]
+  },
+  {
+    "slug": "ladino",
+    "nome": "Ladino",
+    "resumo": "Um personagem ágil e astuto, especializado em ataques precisos e estratégias furtivas.",
+    "dominios": "Graça e Meia-noite",
+    "evasao": 12,
+    "pontos_vida": 6,
+    "itens": "Um conjunto de ferramentas de falsificação ou um arpéu",
+    "habilidade_esperanca": "<strong>Esquiva de Ladino:</strong> gaste 3 Pontos de Esperança para receber um bônus de +2 na Evasão até o próximo ataque que acertar você. Caso contrário, esse bônus dura até seu próximo descanso.",
+    "imagem": "img/ladino.png",
+    "subclasses": [
+      {
+        "nome": "Gatuno",
+        "atributo_conjuracao": "Acuidade"
+      },
+      {
+        "nome": "Mafioso",
+        "atributo_conjuracao": "Acuidade"
+      }
+    ]
+  },
+  {
+    "slug": "mago",
+    "nome": "Mago",
+    "resumo": "Um poderoso usuário de magia que domina conhecimentos arcanos.",
+    "dominios": "Códice e Esplendor",
+    "evasao": 11,
+    "pontos_vida": 5,
+    "itens": "Um livro que você está tentando traduzir ou um pequeno e inofensivo elemental de estimação",
+    "habilidade_esperanca": "<strong>Não Dessa Vez:</strong> gaste 3 Pontos de Esperança para forçar um adversário Distante ou mais próximo a refazer um teste de ataque ou uma rolagem de dano.",
+    "imagem": "img/mago.png",
+    "subclasses": [
+      {
+        "nome": "Discípulo do Conhecimento",
+        "atributo_conjuracao": "Conhecimento"
+      },
+      {
+        "nome": "Discípulo da Guerra",
+        "atributo_conjuracao": "Conhecimento"
+      }
+    ]
+  },
+  {
+    "slug": "serafim",
+    "nome": "Serafim",
+    "resumo": "Um combatente ligado a poderes celestiais, capaz de enfrentar ameaças sobrenaturais.",
+    "dominios": "Valor e Esplendor",
+    "evasao": 9,
+    "pontos_vida": 7,
+    "itens": "Algumas oferendas ou um símbolo de seu deus",
+    "habilidade_esperanca": "<strong>Alicerce da Vida:</strong> gaste 3 Pontos de Esperança para recuperar 1 Ponto de Vida de um aliado Próximo.",
+    "imagem": "img/serafim.png",
+    "subclasses": [
+      {
+        "nome": "Portador Divino",
+        "atributo_conjuracao": "Força"
+      },
+      {
+        "nome": "Sentinela Alada",
+        "atributo_conjuracao": "Força"
+      }
+    ]
+  }
+]

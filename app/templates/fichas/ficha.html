@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo %}
+{% from "fichas/_componentes.html" import contador, trilha %}
+
+{% block titulo %}{{ ficha.nome }} · Ficha · Daggerheart{% endblock %}
+{% block classe_main %}main-ficha{% endblock %}
+
+{% block conteudo %}
+<form method="post" action="{{ url_for('fichas.salvar', ficha_id=ficha.id) }}" id="ficha" class="ficha" novalidate>
+    {{ form.csrf_token }}
+
+    <div class="ficha-cabecalho">
+        <div>
+            <p class="ficha-sobretitulo mb-1">
+                Nível <span data-espelho="nivel">{{ ficha.nivel }}</span> ·
+                <span data-espelho="classe">{{ ficha.classe.nome }}</span>
+                <span data-espelho="subclasse">{% if ficha.subclasse %}({{ ficha.subclasse.nome }}){% endif %}</span>
+            </p>
+            <h1 class="ficha-titulo" data-espelho="nome">{{ ficha.nome }}</h1>
+        </div>
+        <div class="ficha-cabecalho-acoes">
+            <a href="{{ url_for('fichas.lista') }}" class="btn btn-outline-light btn-sm">Minhas fichas</a>
+            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal"
+                data-bs-target="#modalExcluir" data-nome="{{ ficha.nome }}"
+                data-acao="{{ url_for('fichas.excluir', ficha_id=ficha.id) }}">Excluir</button>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+
+            <!-- IDENTIFICAÇÃO -->
+            <section class="ficha-bloco">
+                <h2>Identificação</h2>
+                <div class="row">
+                    {{ campo(form.nome, classe_wrapper="col-md-6 mb-3", data_espelhar="nome") }}
+                    {{ campo(form.pronomes, classe_wrapper="col-6 col-md-3 mb-3") }}
+                    {{ campo(form.nivel, classe_wrapper="col-6 col-md-3 mb-3", min=1, max=10, data_espelhar="nivel") }}
+                    {{ campo(form.classe_id, classe_wrapper="col-md-6 mb-3", data_classe=true) }}
+                    {{ campo(form.subclasse_id, classe_wrapper="col-md-6 mb-3", data_subclasse=true) }}
+                    {{ campo(form.ancestralidade_id, classe_wrapper="col-md-6 mb-3 mb-md-0", data_ancestralidade=true) }}
+                    {{ campo(form.comunidade_id, classe_wrapper="col-md-6 mb-0", data_comunidade=true) }}
+                </div>
+            </section>
+
+            <!-- ATRIBUTOS -->
+            <section class="ficha-bloco">
+                <div class="bloco-titulo">
+                    <h2>Atributos</h2>
+                    <small class="texto-discreto">Distribuição inicial sugerida: +2, +1, +1, +0, +0, −1</small>
+                </div>
+                <div class="grade-atributos">
+                    {% for chave, nome, verbos in atributos %}
+                    <div class="atributo" data-atributo="{{ chave }}" data-nome="{{ nome }}">
+                        <span class="selo-conjuracao" hidden>Conjuração</span>
+                        {{ contador(form[chave], nome, -5, 9) }}
+                        <small class="atributo-verbos">{{ verbos }}</small>
+                        <button type="button" class="btn btn-sm btn-rolar" data-rolar="{{ chave }}">Rolar</button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <!-- DEFESA E DANO -->
+            <section class="ficha-bloco">
+                <h2>Defesa e dano</h2>
+                <div class="grade-defesa">
+                    {{ contador(form.evasao, "Evasão", 0, 30) }}
+                    {{ contador(form.armadura, "Armadura", 0, 12) }}
+                    {{ contador(form.proficiencia, "Proficiência", 1, 6) }}
+                </div>
+
+                <div class="trilha-dano mt-4">
+                    <div class="faixa-dano">
+                        <strong>Leve</strong><span>marque 1 PV</span>
+                    </div>
+                    {{ contador(form.limiar_moderado, "Limiar moderado", 0, 99, "limiar") }}
+                    <div class="faixa-dano">
+                        <strong>Moderado</strong><span>marque 2 PV</span>
+                    </div>
+                    {{ contador(form.limiar_grave, "Limiar grave", 0, 99, "limiar") }}
+                    <div class="faixa-dano">
+                        <strong>Grave</strong><span>marque 3 PV</span>
+                    </div>
+                </div>
+
+                <div class="receber-dano mt-3" data-receber-dano>
+                    <label for="valor-dano" class="form-label mb-0">Receber dano</label>
+                    <input type="number" id="valor-dano" class="form-control" min="1" placeholder="Valor">
+                    <div class="form-check mb-0">
+                        <input class="form-check-input" type="checkbox" id="usar-armadura">
+                        <label class="form-check-label" for="usar-armadura">Usar 1 espaço de armadura</label>
+                    </div>
+                    <button type="button" class="btn btn-dark btn-sm" data-aplicar-dano>Aplicar</button>
+                    <p class="resultado-dano mb-0" data-resultado-dano aria-live="polite"></p>
+                </div>
+            </section>
+
+            <!-- MARCADORES -->
+            <section class="ficha-bloco">
+                <h2>Marcadores</h2>
+                <p class="texto-discreto small">Clique nos espaços para marcar ou desmarcar.</p>
+                <div class="grade-trilhas">
+                    {{ trilha("Pontos de Vida", form.pv_marcados, form.pv_maximo, estilo="vida",
+                              dica="Quando todos estiverem marcados, faça um movimento de morte.") }}
+                    {{ trilha("Fadiga", form.fadiga_marcada, form.fadiga_maxima, estilo="fadiga") }}
+                    {{ trilha("Esperança", form.esperanca, maximo_fixo=6, estilo="esperanca",
+                              dica="Rolar com Esperança dá +1 automaticamente.") }}
+                    {{ trilha("Armadura", form.armadura_marcada, maximo_fixo=0, estilo="armadura",
+                              dica="Os espaços seguem a pontuação de armadura.") }}
+                </div>
+            </section>
+
+            <!-- EQUIPAMENTO E EXPERIÊNCIAS -->
+            <section class="ficha-bloco">
+                <h2>Equipamento e experiências</h2>
+                <div class="row">
+                    {{ campo(form.experiencias, classe_wrapper="col-md-6 mb-3", rows=5,
+                             placeholder="Uma por linha. Ex.: Ex-ladrão de catedral +2") }}
+                    {{ campo(form.armas, classe_wrapper="col-md-6 mb-3", rows=5,
+                             placeholder="Ex.: Espada longa — Força, Corpo a Corpo, d10+3 físico") }}
+                    {{ campo(form.inventario, classe_wrapper="col-md-9 mb-3 mb-md-0", rows=4,
+                             placeholder="Tocha, corda de 15 m, suprimentos básicos...") }}
+                    <div class="col-md-3">
+                        {{ contador(form.ouro, "Ouro (punhados)", 0, 9999) }}
+                    </div>
+                </div>
+            </section>
+
+            <!-- ANOTAÇÕES -->
+            <section class="ficha-bloco">
+                <h2>História e anotações</h2>
+                {{ campo(form.anotacoes, rotulo="Aparência, origem, laços com o grupo, segredos...",
+                         classe_wrapper="mb-0", rows=6) }}
+            </section>
+        </div>
+
+        <!-- COLUNA LATERAL -->
+        <aside class="col-lg-4">
+            <div class="coluna-lateral">
+                <section class="painel-dados" aria-live="polite">
+                    <h2 class="h4">Dados de Dualidade</h2>
+                    <div class="opcoes-rolagem">
+                        <label class="form-label small mb-1" for="tipo-rolagem">Rolagem</label>
+                        <select id="tipo-rolagem" class="form-select form-select-sm">
+                            <option value="0">Normal</option>
+                            <option value="1">Com vantagem (+d6)</option>
+                            <option value="-1">Com desvantagem (−d6)</option>
+                        </select>
+                        <label class="form-label small mb-1" for="bonus-rolagem">Bônus (Experiência etc.)</label>
+                        <input type="number" id="bonus-rolagem" class="form-control form-control-sm" value="0" min="-10" max="10">
+                    </div>
+                    <div class="resultado-rolagem" data-resultado-rolagem>
+                        <p class="texto-discreto mb-0">Clique em “Rolar” em um atributo, ou role sem modificador.</p>
+                    </div>
+                    <button type="button" class="btn btn-ouro btn-sm w-100 mt-2" data-rolar="">Rolar sem atributo</button>
+                    <ol class="historico-rolagens" data-historico></ol>
+                </section>
+
+                <section class="painel-livro">
+                    <h2 class="h5" data-info="classe-nome">{{ ficha.classe.nome }}</h2>
+                    <dl class="info-compacta">
+                        <dt>Domínios</dt><dd data-info="dominios"></dd>
+                        <dt>Evasão inicial</dt><dd data-info="evasao"></dd>
+                        <dt>PV iniciais</dt><dd data-info="pv"></dd>
+                        <dt>Conjuração</dt><dd data-info="conjuracao"></dd>
+                    </dl>
+                    <h3 class="h6">Habilidade de Esperança</h3>
+                    <div data-info="esperanca" class="mb-2"></div>
+                    <a href="{{ url_for('main.classe', slug=ficha.classe.slug) }}" data-info="classe-link"
+                        class="small" target="_blank" rel="noopener">Ver página da classe ↗</a>
+
+                    <hr>
+                    <h3 class="h6" data-info="ancestralidade-nome">{{ ficha.ancestralidade.nome }}</h3>
+                    <div data-info="ancestralidade"></div>
+
+                    <hr>
+                    <h3 class="h6" data-info="comunidade-nome">{{ ficha.comunidade.nome }}</h3>
+                    <div data-info="comunidade"></div>
+                </section>
+            </div>
+        </aside>
+    </div>
+
+    <div class="barra-salvar">
+        <span class="status-salvamento" data-status>
+            Salva em {{ ficha.atualizado_em | data_br }}
+        </span>
+        <button type="submit" class="btn btn-ouro" data-botao-salvar>Salvar ficha</button>
+    </div>
+</form>
+
+{% include "fichas/_modal_excluir.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script id="dados-livro" type="application/json">{{ dados | tojson }}</script>
+<script src="{{ url_for('static', filename='js/ficha.js') }}"></script>
+{% endblock %}

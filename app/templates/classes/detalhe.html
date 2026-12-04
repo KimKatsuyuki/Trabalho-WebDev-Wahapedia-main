@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ classe.nome }} · Daggerheart{% endblock %}
+
+{% block conteudo %}
+<section class="classe-hero">
+    <h1>{{ classe.nome }}</h1>
+
+    <dl class="classe-info">
+        <dt>Domínios</dt>
+        <dd>{{ classe.dominios }}</dd>
+
+        <dt>Evasão inicial</dt>
+        <dd>{{ classe.evasao }}</dd>
+
+        <dt>Pontos de vida iniciais</dt>
+        <dd>{{ classe.pontos_vida }}</dd>
+
+        <dt>Itens de classe</dt>
+        <dd>{{ classe.itens }}</dd>
+
+        <dt>Habilidade de Esperança</dt>
+        <dd>{{ classe.habilidade_esperanca | safe }}</dd>
+    </dl>
+
+    <a class="btn btn-ouro mt-3" href="{{ url_for('fichas.nova', classe=classe.id) }}">
+        Criar personagem {{ classe.nome }}
+    </a>
+</section>
+
+{# Habilidade de classe e subclasses: texto mantido em templates/classes/conteudo/ #}
+{% include "classes/conteudo/" ~ classe.slug ~ ".html" %}
+
+<div class="vw-100 position-relative start-50 translate-middle-x my-4">
+    <img src="{{ url_for('static', filename=classe.imagem) }}" class="w-100 d-block" alt="{{ classe.nome }}">
+</div>
+{% endblock %}

@@ -1,0 +1,379 @@
+/* Estilos do site original (Trabalho 1). Estilos novos da aplicação ficam em app.css */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600&display=swap');
+
+:root {
+    --bg-dark: #111317;
+    --card-bg: #1c1e24;
+    --card-sub-bg: #252830;
+    --accent-gold: #e5b869;
+    --accent-purple: #9d4edd;
+    --text-light: #e0e0e0;
+    --text-muted: #a0a5b5;
+    --border-gold: rgba(229, 184, 105, 0.3);
+}
+
+body {
+    margin: 0;
+    background-color: #f4f1ea;
+    color: #2b2926;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4, .navbar-brand {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1px;
+    color: var(--accent-gold);
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+
+/* =========================
+   HERO
+   ========================= */
+
+.hero {
+    text-align: center;
+    padding: 40px 20px 70px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+}
+
+.hero p {
+    max-width: 850px;
+    margin: 0 auto 20px;
+    font-size: 1.1rem;
+}
+
+/* Apresentação da classe */
+.classe-hero {
+    background: linear-gradient(135deg, #1f222b 0%, #15171e 100%);
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+}
+
+.classe-hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+/* Informações da classe */
+.classe-info {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) 1fr;
+    gap: 10px 20px;
+    margin-bottom: 0;
+}
+
+.classe-info dt {
+    font-weight: bold;
+    color: var(--accent-gold);
+}
+
+.classe-info dd {
+    margin-bottom: 12px;
+    color: var(--text-light);
+}
+
+
+
+/* Seção de subclasses */
+.classe-section {
+    background-color: white;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.classe-section>h2 {
+    margin-bottom: 25px;
+}
+
+/* Cada subclasse */
+.subclasse {
+    padding: 25px;
+    margin-top: 20px;
+    background-color: #f4f1ea;
+    border-radius: 10px;
+}
+
+.subclasse h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.subclasse h4 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.subclasse ul {
+    padding-left: 25px;
+}
+
+/* Celulares */
+@media (max-width: 576px) {
+
+    .classe-hero,
+    .classe-section {
+        padding: 20px;
+    }
+
+    .classe-hero h1 {
+        font-size: 2rem;
+    }
+
+    .classe-info {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .classe-info dd {
+        margin-bottom: 12px;
+    }
+
+    .subclasse {
+        padding: 18px;
+    }
+}
+
+
+
+
+/* =========================
+   SEÇÕES
+   ========================= */
+
+.content-section {
+    background-color: white;
+    padding: 35px;
+    margin-bottom: 40px;
+    border-radius: 12px;
+}
+
+.content-section h2 {
+    margin-bottom: 20px;
+}
+
+/* =========================
+PÁGINA DE CLASSES
+========================= */
+.classes-section {
+    padding-bottom: 60px;
+}
+
+.class-card {
+    height: 100%;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.class-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.class-card h2 {
+    margin-bottom: 15px;
+}
+
+.class-card p {
+    flex-grow: 1;
+    margin-bottom: 25px;
+}
+
+.class-card .btn {
+    align-self: flex-start;
+}
+
+/* =========================
+    ANCESTRALIDADES
+    ========================= */
+
+.ancestralidade {
+    background-color: white;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ancestralidade h2 {
+    margin-bottom: 20px;
+}
+
+.ancestralidade h3 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.ancestralidade p {
+    margin-bottom: 15px;
+}
+
+.ancestralidade ul {
+    padding-left: 25px;
+}
+
+/* =========================
+    COMUNIDADES
+    ========================= */
+
+.comunidade {
+    background-color: white;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.comunidade h2 {
+    margin-bottom: 20px;
+}
+
+.comunidade h3 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.comunidade p {
+    margin-bottom: 15px;
+}
+
+.comunidade ul {
+    padding-left: 25px;
+}
+
+
+
+/* =========================
+   NAVBAR
+   ========================= */
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+
+/* =========================
+   FOOTER
+   ========================= */
+
+footer {
+    text-align: center;
+    padding: 30px;
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+   ========================= */
+
+@media (max-width: 768px) {
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero {
+        padding: 30px 10px 50px;
+    }
+
+    .content-section {
+        padding: 25px;
+    }
+
+}
+
+/* =========================
+   NAVBAR CUSTOMIZADA
+   ========================= */
+.navbar {
+    background-color: #2b2926 !important;
+    border-bottom: 3px solid #c9a050;
+}
+.navbar-brand, .nav-link {
+    color: #f4f1ea !important;
+}
+.nav-link.active {
+    color: #c9a050 !important;
+}
+
+/* =========================
+   CARTAS DE DOMÍNIO
+   ========================= */
+.card-domino {
+    background: #fff;
+    border: 2px solid #c9a050;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    height: 100%;
+}
+.card-domino .custo {
+    background: #2b2926;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.class-card {
+    border-top: 4px solid #8a2be2; /* Borda mágica */
+    background: linear-gradient(180deg, #ffffff 0%, #f9f7f2 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+
+.hero {
+    background: linear-gradient(135deg, #2b2926 0%, #4a3b52 100%);
+    color: #f4f1ea;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.hero h1 {
+    color: #e6c687; 
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+
+.img-galeria-final {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    border: 2px solid #e6c687;
+}
+
+.texto-preto {
+    color: #000000 !important;
+}
+

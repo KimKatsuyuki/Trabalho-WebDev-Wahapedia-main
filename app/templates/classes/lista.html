@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block titulo %}Classes · Daggerheart{% endblock %}
+
+{% block conteudo %}
+<section class="hero">
+    <h1>Classes</h1>
+
+    <h2>Escolha sua classe</h2>
+
+    <p>
+        A primeira coisa a fazer durante a criação de personagem é escolher sua classe.
+        Cada classe é um arquétipo que desempenhará determinado papel de jogo.
+        É ela que define a quais talentos você tem acesso ao longo da campanha.
+    </p>
+
+    <p>
+        Por exemplo, se você quer ser o “tanque” do grupo, entrando de cabeça nas batalhas
+        para proteger os outros com a própria vida, você pode jogar de guardião.
+        Por outro lado, se quiser lançar feitiços exclusivos para resolver problemas,
+        curar os aliados e moldar as batalhas com sua magia, você pode optar por jogar de mago.
+    </p>
+</section>
+
+<section class="classes-section">
+    <div class="container">
+        <div class="row g-4">
+            {% for c in classes %}
+            <div class="col-md-6 col-lg-4">
+                <article class="class-card">
+                    <h2>{{ c.nome }}</h2>
+                    <p class="dominios-tag mb-2">{{ c.dominios }}</p>
+                    <p>{{ c.resumo }}</p>
+                    <a href="{{ url_for('main.classe', slug=c.slug) }}" class="btn btn-dark">Ver classe</a>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

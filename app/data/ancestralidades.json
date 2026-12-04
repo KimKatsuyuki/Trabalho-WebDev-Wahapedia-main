@@ -1,0 +1,254 @@
+[
+  {
+    "slug": "anao",
+    "nome": "Anão",
+    "habilidades": [
+      {
+        "nome": "Pele Espessa",
+        "html": "<p> Quando sofre dano leve, você pode marcar 2 Pontos de Fadiga em vez de marcar 1 Ponto de Vida. </p>"
+      },
+      {
+        "nome": "Vigoroso",
+        "html": "<p> Gaste 3 Pontos de Esperança para reduzir à metade o dano físico sofrido. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "clank",
+    "nome": "Clank",
+    "habilidades": [
+      {
+        "nome": "Projeto Intencional",
+        "html": "<p> Decida quem construiu você e para que propósito. Durante a criação de personagem, escolha uma de suas Experiências que seja mais alinhada a esse propósito e receba um bônus permanente de +1 nela. </p>"
+      },
+      {
+        "nome": "Eficiente",
+        "html": "<p> Ao fazer um descanso curto, você pode escolher um movimento de descanso longo em vez de um de descanso curto. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "drakona",
+    "nome": "Drakona",
+    "habilidades": [
+      {
+        "nome": "Escamas",
+        "html": "<p> Suas escamas servem como proteção natural. Quando sofrer dano grave, você pode marcar 1 Ponto de Fadiga para marcar 1 Ponto de Vida a menos. </p>"
+      },
+      {
+        "nome": "Sopro Elemental",
+        "html": "<p> Escolha um elemento para seu sopro, como eletricidade, fogo ou gelo. Você pode usar esse sopro contra um alvo ou grupo de alvos Muito Próximo, tratando-o como uma arma que usa Instinto e causa d8 de dano mágico com sua Proficiência. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "elfo",
+    "nome": "Elfo",
+    "habilidades": [
+      {
+        "nome": "Reação Rápida",
+        "html": "<p> Marque 1 Ponto de Fadiga para receber vantagem em um teste de reação. </p>"
+      },
+      {
+        "nome": "Transe Celestial",
+        "html": "<p> Durante um descanso, você pode entrar em um transe celestial para escolher um movimento de repouso adicional. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "fada",
+    "nome": "Fada",
+    "habilidades": [
+      {
+        "nome": "Testar a Sorte",
+        "html": "<p> Uma vez por sessão, após você ou um aliado voluntário Próximo fazer um teste, você pode gastar 3 Pontos de Esperança para rolar novamente os Dados de Dualidade. </p>"
+      },
+      {
+        "nome": "Asas",
+        "html": "<p> Você pode voar. Enquanto estiver voando, e após um adversário atacar você, você pode marcar 1 Ponto de Fadiga para receber um bônus de +2 na Evasão contra esse ataque. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "fauno",
+    "nome": "Fauno",
+    "habilidades": [
+      {
+        "nome": "Salto Caprino",
+        "html": "<p> Você pode saltar para qualquer ponto no alcance Próximo como se estivesse usando seu movimento normal, o que lhe permite transpor obstáculos, atravessar fendas no solo ou escalar barreiras com facilidade. </p>"
+      },
+      {
+        "nome": "Coice",
+        "html": "<p> Quando você acerta um ataque contra um alvo Corpo a Corpo, você pode marcar 1 Ponto de Fadiga para dar um coice, causando 2d6 de dano adicional. Ao fazer isso, você empurra o adversário ou a si mesmo para um ponto em alcance Muito Próximo. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "firbolg",
+    "nome": "Firbolg",
+    "habilidades": [
+      {
+        "nome": "Investida",
+        "html": "<p> Ao obter sucesso em um teste de Agilidade para se movimentar do alcance Distante ou Muito Distante para Corpo a Corpo a um ou mais alvos, você pode marcar 1 Ponto de Fadiga para causar 1d12 de dano físico a todos os alvos em alcance Corpo a Corpo. </p>"
+      },
+      {
+        "nome": "Inabalável",
+        "html": "<p> Quando for marcar 1 Ponto de Fadiga, role 1d6. Se tirar 6, não o marque. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "fungril",
+    "nome": "Fungril",
+    "habilidades": [
+      {
+        "nome": "Conexão Fungril",
+        "html": "<p> Faça um teste de Instinto (12) para conversar com outros membros de sua ancestralidade por meio da rede micelial. Em um sucesso, você pode se comunicar a qualquer distância. </p>"
+      },
+      {
+        "nome": "Vínculo Mortal",
+        "html": "<p> Enquanto estiver tocando um cadáver que tenha morrido recentemente, você pode marcar 1 Ponto de Fadiga para extrair dele uma memória relacionada a uma emoção ou sensação específica à sua escolha. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "galapa",
+    "nome": "Galapa",
+    "habilidades": [
+      {
+        "nome": "Carapaça",
+        "html": "<p> Você recebe um bônus nos seus limiares de dano igual à sua Proficiência. </p>"
+      },
+      {
+        "nome": "Retração",
+        "html": "<p> Marque 1 Ponto de Fadiga para entrar na sua carapaça. Enquanto estiver dentro dela, você tem resistência a dano físico, desvantagem em testes e não pode se mover. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "gigante",
+    "nome": "Gigante",
+    "habilidades": [
+      {
+        "nome": "Resistência",
+        "html": "<p> Receba 1 Ponto de Vida adicional durante a criação de personagem. </p>"
+      },
+      {
+        "nome": "Alcance",
+        "html": "<p> Trate qualquer arma, talento, magia ou outra habilidade com alcance Corpo a Corpo como se ela tivesse alcance Muito Próximo. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "goblin",
+    "nome": "Goblin",
+    "habilidades": [
+      {
+        "nome": "Passo Firme",
+        "html": "<p> Você ignora desvantagem em testes de Agilidade. </p>"
+      },
+      {
+        "nome": "Cheiro de Perigo",
+        "html": "<p> Uma vez por descanso, marque 1 Ponto de Fadiga para forçar um adversário a fazer novamente um teste de ataque contra você ou um aliado Muito Próximo. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "humano",
+    "nome": "Humano",
+    "habilidades": [
+      {
+        "nome": "Resiliência",
+        "html": "<p> Receba 1 Ponto de Fadiga adicional durante a criação de personagem. </p>"
+      },
+      {
+        "nome": "Adaptabilidade",
+        "html": "<p> Ao rolar uma falha em um teste que usou uma de suas Experiências, você pode marcar 1 Ponto de Fadiga para fazer a rolagem novamente. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "infernis",
+    "nome": "Infernís",
+    "habilidades": [
+      {
+        "nome": "Destemido",
+        "html": "<p> Quando rolar com Medo, você pode marcar 2 Pontos de Fadiga para rolar com Esperança em vez disso. </p>"
+      },
+      {
+        "nome": "Aspecto Apavorante",
+        "html": "<p> Você tem vantagem em testes para intimidar criaturas hostis. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "katari",
+    "nome": "Katari",
+    "habilidades": [
+      {
+        "nome": "Instinto Felino",
+        "html": "<p> Ao fazer um teste de Agilidade, você pode gastar 2 Pontos de Esperança para rolar seu Dado de Esperança novamente. </p>"
+      },
+      {
+        "nome": "Garras Retráteis",
+        "html": "<p> Faça um teste de Agilidade para arranhar um alvo Corpo a Corpo. Em um sucesso, ele fica temporariamente Vulnerável. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "orc",
+    "nome": "Orc",
+    "habilidades": [
+      {
+        "nome": "Robusto",
+        "html": "<p> Quando você tem apenas 1 Ponto de Vida restante, ataques contra você têm desvantagem. </p>"
+      },
+      {
+        "nome": "Presas",
+        "html": "<p> Quando acerta um ataque contra um alvo Corpo a Corpo, você pode gastar 1 Ponto de Esperança para perfurá-lo com suas presas, causando 1d6 de dano adicional. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "pequenino",
+    "nome": "Pequenino",
+    "habilidades": [
+      {
+        "nome": "Talismã da Sorte",
+        "html": "<p> No início de cada sessão, todos os membros de seu grupo recebem 1 Ponto de Esperança. </p>"
+      },
+      {
+        "nome": "Senso de Direção",
+        "html": "<p> Ao rolar 1 no Dado de Esperança, você pode rolá-lo novamente. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "quacho",
+    "nome": "Quacho",
+    "habilidades": [
+      {
+        "nome": "Anfíbio",
+        "html": "<p> Você pode respirar e se movimentar naturalmente debaixo d’água. </p>"
+      },
+      {
+        "nome": "Linguarudo",
+        "html": "<p> Você pode usar sua língua comprida para agarrar coisas Próximas. Marque 1 Ponto de Fadiga para usá-la como uma arma de Acuidade com alcance Próximo que causa d12 de dano físico com sua Proficiência. </p>"
+      }
+    ]
+  },
+  {
+    "slug": "simio",
+    "nome": "Símio",
+    "habilidades": [
+      {
+        "nome": "Escalador Natural",
+        "html": "<p> Você tem vantagem em testes de Agilidade envolvendo equilibrar-se e escalar. </p>"
+      },
+      {
+        "nome": "Ágil",
+        "html": "<p> Você recebe um bônus permanente de +1 na Evasão durante a criação de personagem. </p>"
+      }
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block titulo %}Minhas fichas · Daggerheart{% endblock %}
+
+{% block conteudo %}
+<div class="cabecalho-pagina">
+    <div>
+        <h1>Minhas fichas</h1>
+        <p class="texto-discreto mb-0">Olá, {{ current_user.nome }}. Escolha um personagem para continuar a aventura.</p>
+    </div>
+    <a href="{{ url_for('fichas.nova') }}" class="btn btn-dark">+ Nova ficha</a>
+</div>
+
+{% if fichas %}
+<div class="row g-4">
+    {% for f in fichas %}
+    <div class="col-md-6 col-lg-4">
+        <article class="cartao-ficha">
+            <div class="cartao-ficha-topo">
+                <span class="selo-nivel" title="Nível">{{ f.nivel }}</span>
+                <div>
+                    <h2 class="h4 mb-0">{{ f.nome }}</h2>
+                    {% if f.pronomes %}<small class="texto-discreto">{{ f.pronomes }}</small>{% endif %}
+                </div>
+            </div>
+
+            <p class="mb-1"><strong>{{ f.classe.nome }}</strong>{% if f.subclasse %} · {{ f.subclasse.nome }}{% endif %}</p>
+            <p class="texto-discreto mb-3">{{ f.ancestralidade.nome }} · {{ f.comunidade.nome }}</p>
+
+            <div class="mini-marcadores mb-3">
+                <span title="Pontos de Vida restantes">PV restantes {{ f.pv_maximo - f.pv_marcados }}/{{ f.pv_maximo }}</span>
+                <span title="Fadiga marcada">Fadiga {{ f.fadiga_marcada }}/{{ f.fadiga_maxima }}</span>
+                <span title="Esperança">Esperança {{ f.esperanca }}/6</span>
+            </div>
+
+            <p class="texto-discreto small mt-auto">Atualizada em {{ f.atualizado_em | data_br }}</p>
+
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('fichas.ver', ficha_id=f.id) }}" class="btn btn-dark flex-grow-1">Abrir ficha</a>
+                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
+                    data-bs-target="#modalExcluir" data-nome="{{ f.nome }}"
+                    data-acao="{{ url_for('fichas.excluir', ficha_id=f.id) }}">Excluir</button>
+            </div>
+        </article>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<section class="content-section text-center estado-vazio">
+    <h2>Nenhuma ficha ainda</h2>
+    <p>Crie seu primeiro personagem: escolha a classe, a ancestralidade e a comunidade e comece a jogar.</p>
+    <a href="{{ url_for('fichas.nova') }}" class="btn btn-dark">Criar minha primeira ficha</a>
+</section>
+{% endif %}
+
+{% include "fichas/_modal_excluir.html" %}
+{% endblock %}

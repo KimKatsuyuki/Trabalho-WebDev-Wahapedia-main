@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block titulo %}Domínios · Daggerheart{% endblock %}
+
+{% block conteudo %}
+<section class="hero">
+    <h1>Domínios</h1>
+
+    <p>
+        Domínios são os temas fundamentais de cada classe.
+        A combinação de dois domínios forma a base dos seus talentos e feitiços,
+        representadas pelas cartas de domínio.
+        Você escolhe as primeiras cartas de domínio da sua classe
+        no Passo 8 da criação de personagem.
+    </p>
+</section>
+
+<section class="content-section">
+    <h2>Domínio do Arcano</h2>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <article class="card-domino">
+                <h3 class="h5">Caminhar na Parede</h3>
+                <p class="mb-2"><strong>Feitiço do Arcano de 1º nível</strong> · <span class="custo">Custo de troca: 1</span></p>
+
+                <p class="mb-0">
+                    Gaste 1 Ponto de Esperança:
+                    uma criatura tocada por você pode escalar paredes e tetos
+                    como se estivesse caminhando em terra firme.
+                    Esse efeito dura até o fim da cena
+                    ou até você conjurar Caminhar na Parede novamente.
+                </p>
+            </article>
+        </div>
+
+        <div class="col-md-6">
+            <article class="card-domino">
+                <h3 class="h5">Caos Liberto</h3>
+                <p class="mb-2"><strong>Feitiço do Arcano de 1º nível</strong> · <span class="custo">Custo de troca: 1</span></p>
+
+                <p>
+                    No início da sessão, coloque um número de marcadores
+                    igual ao seu atributo de conjuração nesta carta.
+                    Faça um teste de conjuração contra um alvo Distante
+                    e gaste qualquer número de marcadores para canalizar
+                    energia bruta de seu interior e liberá-la contra ele.
+                </p>
+
+                <p>
+                    Em um sucesso, role uma quantidade de d10 igual
+                    ao número de marcadores que gastou
+                    e cause o resultado deles como dano mágico ao alvo.
+                </p>
+
+                <p class="mb-0">
+                    Marque 1 Ponto de Fadiga para recarregar esta carta
+                    com marcadores, até uma quantidade igual ao seu atributo
+                    de conjuração.
+                    No fim de cada sessão, marcadores não utilizados são perdidos.
+                </p>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

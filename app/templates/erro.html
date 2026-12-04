@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block titulo %}Erro {{ codigo }} · Daggerheart{% endblock %}
+
+{% block conteudo %}
+<section class="content-section text-center pagina-erro">
+    <p class="codigo-erro">{{ codigo }}</p>
+    <h1 class="h2">Você rolou com Medo…</h1>
+    <p>{{ mensagem }}</p>
+    <a href="{{ url_for('main.index') }}" class="btn btn-dark">Voltar ao início</a>
+</section>
+{% endblock %}

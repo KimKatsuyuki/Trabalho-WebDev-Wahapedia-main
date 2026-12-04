@@ -1,0 +1,37 @@
+{# Componentes da ficha interativa #}
+
+{# Campo numérico com botões − e + (o JS liga os botões) #}
+{% macro contador(field, rotulo, minimo, maximo, extra_classe="") %}
+<div class="contador {{ extra_classe }}">
+    <label class="contador-rotulo" for="{{ field.id }}">{{ rotulo }}</label>
+    <div class="contador-controle">
+        <button type="button" class="btn-passo" data-passo="-1" data-alvo="{{ field.id }}" aria-label="Diminuir {{ rotulo }}">−</button>
+        {{ field(class="form-control contador-valor" ~ (" is-invalid" if field.errors else ""), min=minimo, max=maximo, inputmode="numeric") }}
+        <button type="button" class="btn-passo" data-passo="1" data-alvo="{{ field.id }}" aria-label="Aumentar {{ rotulo }}">+</button>
+    </div>
+    {% for erro in field.errors %}<div class="invalid-feedback d-block" data-erro-de="{{ field.name }}">{{ erro }}</div>{% endfor %}
+</div>
+{% endmacro %}
+
+{# Trilha de marcadores clicáveis (PV, Fadiga, Esperança, Armadura) #}
+{% macro trilha(rotulo, campo_marcado, campo_maximo=None, maximo_fixo=None, estilo="quadrado", dica="") %}
+<div class="trilha" data-trilha data-estilo="{{ estilo }}"
+    data-marcado="{{ campo_marcado.id }}"
+    {% if campo_maximo %}data-maximo="{{ campo_maximo.id }}"{% else %}data-maximo-fixo="{{ maximo_fixo }}"{% endif %}>
+    <div class="trilha-topo">
+        <span class="trilha-rotulo">{{ rotulo }}</span>
+        <span class="trilha-contagem" data-contagem></span>
+    </div>
+    <div class="trilha-espacos" data-espacos role="group" aria-label="{{ rotulo }}"></div>
+    {% if dica %}<small class="texto-discreto">{{ dica }}</small>{% endif %}
+    <div class="trilha-entradas">
+        {{ campo_marcado.label(class="form-label small entrada-marcado") }}
+        {{ campo_marcado(class="form-control form-control-sm entrada-marcado" ~ (" is-invalid" if campo_marcado.errors else ""), min=0) }}
+        {% if campo_maximo %}
+        {{ campo_maximo.label("Máximo", class="form-label small") }}
+        {{ campo_maximo(class="form-control form-control-sm", min=1, max=12) }}
+        {% endif %}
+    </div>
+    {% for erro in campo_marcado.errors %}<div class="invalid-feedback d-block" data-erro-de="{{ campo_marcado.name }}">{{ erro }}</div>{% endfor %}
+</div>
+{% endmacro %}

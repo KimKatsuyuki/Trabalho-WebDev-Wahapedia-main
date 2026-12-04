@@ -1,0 +1,19 @@
+{# Renderiza um campo do WTForms com rótulo, classes do Bootstrap e mensagens de erro. #}
+{% macro campo(field, rotulo=None, ajuda=None, classe_wrapper="mb-3") %}
+<div class="{{ classe_wrapper }}">
+    {% if field.type == "BooleanField" %}
+    <div class="form-check">
+        {{ field(class="form-check-input" ~ (" is-invalid" if field.errors else "")) }}
+        {{ field.label(class="form-check-label") }}
+    </div>
+    {% else %}
+    {{ field.label(rotulo or field.label.text, class="form-label") }}
+    {% set classe = "form-select" if field.type == "SelectField" else "form-control" %}
+    {{ field(class=classe ~ (" is-invalid" if field.errors else ""), **kwargs) }}
+    {% endif %}
+    {% if ajuda %}<div class="form-text">{{ ajuda }}</div>{% endif %}
+    {% for erro in field.errors %}
+    <div class="invalid-feedback d-block" data-erro-de="{{ field.name }}">{{ erro }}</div>
+    {% endfor %}
+</div>
+{% endmacro %}
