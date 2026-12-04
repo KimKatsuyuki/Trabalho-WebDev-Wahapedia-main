@@ -12,11 +12,9 @@ Todo o conteúdo do Trabalho 1 foi incorporado à aplicação (templates Jinja2,
 
 **Grupo:** INTRODUÇÃO DEV WEB
 
-| Componente | RA | GitHub |
-|---|---|---|
-| _[Nome 1]_ | _[RA]_ | _[@usuario]_ |
-| _[Nome 2]_ | _[RA]_ | _[@usuario]_ |
-| _[Nome 3]_ | _[RA]_ | _[@usuario]_ |
+Matheus Henrique Reis
+Erick Katsuyuki Kitagawa
+Hugo Vargas Travassos
 
 ---
 
